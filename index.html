@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D20 Roller</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            user-select: none;
+        }
+        .container {
+            text-align: center;
+        }
+        #result {
+            font-size: 10rem;
+            font-weight: 800;
+            margin: 0;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease;
+        }
+        button {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 16px 48px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:active {
+            transform: scale(0.96);
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .rolling {
+            animation: shake 0.2s ease-in-out infinite;
+            color: #555;
+        }
+        @keyframes shake {
+            0% { transform: translateY(0); }
+            25% { transform: translateY(-4px); }
+            50% { transform: translateY(4px); }
+            75% { transform: translateY(-2px); }
+            100% { transform: translateY(0); }
+        }
+        .crit-success { color: #10b981; } /* Emerald */
+        .crit-fail { color: #ef4444; } /* Red */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="result">--</div>
+        <button onclick="rollD20()">Roll D20</button>
+    </div>
+    <script>
+        function rollD20() {
+            const resultElement = document.getElementById('result');
+            const button = document.querySelector('button');
+            
+            button.disabled = true;
+            resultElement.className = 'rolling';
+            
+            // Rapid visual shuffle
+            let counter = 0;
+            const rollInterval = setInterval(() => {
+                resultElement.textContent = Math.floor(Math.random() * 20) + 1;
+                counter++;
+                // Stop after ~500ms
+                if (counter > 10) {
+                    clearInterval(rollInterval);
+                    finalizeRoll();
+                }
+            }, 50);
+
+            function finalizeRoll() {
+                const finalRoll = Math.floor(Math.random() * 20) + 1;
+                resultElement.textContent = finalRoll;
+                resultElement.className = '';
+                
+                if (finalRoll === 20) resultElement.classList.add('crit-success');
+                if (finalRoll === 1) resultElement.classList.add('crit-fail');
+                
+                button.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
